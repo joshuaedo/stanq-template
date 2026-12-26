@@ -11,7 +11,7 @@ export const siteConfig = {
   images: ["https://joshuaedo.sirv.com/stanq/molecule-purple.png"],
   author: {
     name: "Joshua Edo",
-    twitter: "https://twitter.com/thegr8joshua",
+    twitter: "https://x.com/j0shuaedo",
     github: "https://github.com/joshuaedo",
     url: "https://joshuaedo.com",
     images: [

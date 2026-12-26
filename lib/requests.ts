@@ -1,25 +1,13 @@
 import { FactType } from "@/types/validators"
-import { toast } from "@/hooks/use-toast"
 
-import { axiosNinjasInstance } from "./axios"
+const facts: FactType[] = [
+  { fact: "Octopuses have three hearts." },
+  { fact: "A day on Venus lasts longer than its year." },
+  { fact: "Bananas are berries, but strawberries aren't." },
+  { fact: "Lagos and New York are both built partly on islands." },
+  { fact: "The Eiffel Tower grows by several centimetres on hot days." },
+]
 
-export const fetchFacts = async (): Promise<FactType[] | undefined> => {
-  try {
-    const res: any = await axiosNinjasInstance.get(`/facts`, {
-      params: {
-        limit: 1,
-      },
-    })
-    console.log(res)
-    const parsedData: FactType[] = res.data
-    console.log(parsedData)
-    return parsedData
-  } catch (error) {
-    toast({
-      description: "Error fetching facts",
-      variant: "destructive",
-    })
-    console.error("Error fetching facts:", error)
-    throw error
-  }
-}
+export const fetchFacts = async (): Promise<FactType[]> => [
+  facts[Math.floor(Math.random() * facts.length)],
+]
